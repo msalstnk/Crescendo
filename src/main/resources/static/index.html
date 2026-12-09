@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>Crescendo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NOIR BAND 홈">
+        <span class="brand-mark">N<span>.</span></span>
+        <span class="brand-copy"><strong>Crescendo</strong><small>MUSIC COMMUNITY</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="주 메뉴">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> 대시보드</button>
+        <button class="nav-item" data-view="teams"><span class="nav-icon">◫</span> 합주팀 관리</button>
+        <button class="nav-item" data-view="schedule"><span class="nav-icon">▦</span> 합주 시간 관리</button>
+        <button class="nav-item" data-view="sheets"><span class="nav-icon">♫</span> 악보 라이브러리</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">CLUB</div>
+        <div class="club-card"><div class="club-avatar">NB</div><div><strong>Crescendo</strong><small>2026 동아리</small></div><span class="online-dot"></span></div>
+        <button class="profile-button"><span class="profile-avatar">민</span><span><strong>동아리 관리자</strong><small>관리자 계정</small></span><span class="more">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="메뉴 열기">☰</button>
+        <div class="breadcrumb">NOIR BAND <span>/</span> <strong id="breadcrumbCurrent">대시보드</strong></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-button" aria-label="알림">♧<i></i></button><div class="top-avatar">민</div></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">WEDNESDAY, DECEMBER 09</div><h1>좋은 음악은 <em>좋은 합주</em>에서.</h1><p>오늘의 연습과 팀 활동을 한눈에 확인하세요.</p></div>
+          <button class="button button-dark" data-go="schedule">＋ 합주 일정 등록</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>활성 합주팀</span><span class="stat-symbol">◫</span></div><strong id="statTeams">4<span>팀</span></strong><small><b class="positive">+1</b> 이번 학기 신규 팀</small></article>
+          <article class="stat-card"><div class="stat-top"><span>이번 주 합주</span><span class="stat-symbol">▦</span></div><strong id="statRehearsals">8<span>회</span></strong><small>이번 주 예정된 일정</small></article>
+          <article class="stat-card"><div class="stat-top"><span>등록된 악보</span><span class="stat-symbol">♫</span></div><strong id="statSheets">126<span>곡</span></strong><small>Google Drive 라이브러리</small></article>
+          <article class="stat-card"><div class="stat-top"><span>이번 달 공연</span><span class="stat-symbol">✳</span></div><strong>02<span>회</span></strong><small>정기 공연 및 버스킹</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel schedule-panel">
+            <div class="panel-heading"><div><span class="eyebrow">UPCOMING</span><h2>다가오는 합주</h2></div><button class="text-button" data-go="schedule">전체 일정 보기 ↗</button></div>
+            <div id="upcomingList" class="upcoming-list"></div>
+          </section>
+          <section class="panel team-panel">
+            <div class="panel-heading"><div><span class="eyebrow">OUR CREW</span><h2>활동 중인 팀</h2></div><button class="text-button" data-go="teams">팀 관리 ↗</button></div>
+            <div id="teamPreview" class="team-preview"></div>
+          </section>
+        </div>
+        <section class="quote-banner"><div class="quote-mark">“</div><div><p>Alone we can do so little; together we can do so much.</p><small>— HELEN KELLER</small></div><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+      </section>
+
+      <section class="view" id="view-teams">
+        <div class="page-heading"><div><div class="eyebrow">TEAM MANAGEMENT</div><h1>합주팀 관리<span class="heading-dot">.</span></h1><p>팀을 만들고 멤버와 담당 파트를 관리하세요.</p></div><button class="button button-dark" id="addTeamBtn">＋ 새 팀 만들기</button></div>
+        <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="teamSearch" type="search" placeholder="팀 이름 또는 장르 검색"></div><span class="result-count" id="teamCount"></span></div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="view" id="view-schedule">
+        <div class="page-heading"><div><div class="eyebrow">REHEARSAL PLANNER</div><h1>합주 시간 관리<span class="heading-dot">.</span></h1><p>팀별 연습 일정을 확인하고 새로운 합주를 등록하세요.</p></div><button class="button button-dark" id="addScheduleBtn">＋ 일정 등록</button></div>
+        <div class="calendar-toolbar"><div><button class="month-arrow" id="prevMonth">‹</button><strong id="calendarMonth"></strong><button class="month-arrow" id="nextMonth">›</button></div><div class="calendar-legend"><span><i class="legend-dot dot-one"></i> 합주</span><span><i class="legend-dot dot-two"></i> 공연</span></div></div>
+        <div class="calendar-layout"><section class="panel calendar-panel"><div class="calendar-grid" id="calendarGrid"></div></section><aside class="panel day-panel"><div class="panel-heading"><div><span class="eyebrow">SELECTED DATE</span><h2 id="selectedDateTitle">일정 상세</h2></div></div><div id="dayEvents" class="day-events"></div></aside></div>
+      </section>
+
+      <section class="view" id="view-sheets">
+        <div class="page-heading"><div><div class="eyebrow">GOOGLE DRIVE CONNECTED</div><h1>악보 라이브러리<span class="heading-dot">.</span></h1><p>Google Drive에 저장된 악보를 곡명, 아티스트, 태그로 검색하세요.</p></div><span class="drive-status"><i></i> Drive 연동 영역</span></div>
+        <div class="drive-search-panel"><div class="drive-icon">△</div><div class="drive-search-copy"><strong>필요한 악보를 빠르게 찾아보세요.</strong><small>검색 결과는 백엔드의 Google Drive API 연동을 통해 불러옵니다.</small></div><div class="search-wrap drive-search"><span>⌕</span><input id="sheetSearch" type="search" placeholder="곡명, 아티스트, 키워드 검색"><button id="sheetSearchBtn" aria-label="검색">검색</button></div></div>
+        <div class="sheet-filters"><div class="filter-tabs" id="sheetFilters"><button class="filter active" data-filter="all">전체 악보</button><button class="filter" data-filter="band">밴드곡</button><button class="filter" data-filter="jpop">J-POP</button><button class="filter" data-filter="kpop">K-POP</button><button class="filter" data-filter="etc">기타</button></div><span class="result-count" id="sheetCount">추천 악보</span></div>
+        <div class="sheet-grid" id="sheetGrid"></div>
+        <p class="api-note">※ 현재는 화면 확인을 위한 샘플 데이터입니다. 실제 Drive 검색은 <code>GET /api/sheets/search?q=검색어</code> 연결 후 동작합니다.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-heading"><div><span class="eyebrow">NOIR BAND</span><h2 id="modalTitle">정보 등록</h2></div><button class="modal-close" id="modalClose" aria-label="닫기">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="button button-light" id="modalCancel">취소</button><button type="submit" class="button button-dark">저장하기</button></div></form></section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
