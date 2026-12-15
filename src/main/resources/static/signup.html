@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원가입 | BAND PLATFORM</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/signup.js" defer></script>
+</head>
+<body>
+  <main class="auth-layout">
+    <a class="brand" href="/index.html">BAND<span>PLATFORM</span></a>
+    <section class="auth-card">
+      <p class="eyebrow">JOIN THE BAND</p>
+      <h1>회원가입</h1>
+      <p class="description">새 계정을 만들고 밴드 활동을 시작하세요.</p>
+
+      <form id="signupForm" novalidate>
+        <label for="username">아이디</label>
+        <input id="username" name="username" type="text" autocomplete="username"
+               placeholder="영문, 숫자 조합으로 입력하세요" required minlength="4" maxlength="50">
+
+        <label for="email">이메일</label>
+        <input id="email" name="email" type="email" autocomplete="email"
+               placeholder="example@email.com" required maxlength="100">
+
+        <label for="password">비밀번호</label>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password"
+                 autocomplete="new-password" placeholder="8자 이상 입력하세요" required minlength="8">
+          <button class="toggle-password" type="button" data-target="password"
+                  aria-label="비밀번호 표시">보기</button>
+        </div>
+
+        <label for="passwordConfirm">비밀번호 확인</label>
+        <div class="password-wrap">
+          <input id="passwordConfirm" name="passwordConfirm" type="password"
+                 autocomplete="new-password" placeholder="비밀번호를 다시 입력하세요" required>
+          <button class="toggle-password" type="button" data-target="passwordConfirm"
+                  aria-label="비밀번호 확인 표시">보기</button>
+        </div>
+
+        <p id="formMessage" class="form-message" role="alert"></p>
+        <button class="submit-button" type="submit">계정 만들기</button>
+      </form>
+
+      <p class="switch-page">이미 계정이 있으신가요? <a href="/login.html">로그인</a></p>
+    </section>
+    <p class="footer-text">음악을 함께 만드는 사람들의 공간</p>
+  </main>
+</body>
+</html>

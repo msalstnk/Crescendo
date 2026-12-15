@@ -29,6 +29,7 @@ let calendarDate = new Date(2026,11,1);
 let activeSheetFilter = "all";
 let modalMode = "";
 
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const dateFmt = (date) => new Date(date+"T00:00:00").toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"});
@@ -137,6 +138,22 @@ function init(){
   $("#teamSearch").addEventListener("input",renderTeams);
   renderOverview();renderTeams();renderCalendar();renderSheets();
 }
+document.addEventListener("DOMContentLoaded", function(e){
+const loginBt = document.getElementById("login");
+const signupBt= document.getElementById("signup");
+
+loginBt.addEventListener("click",function(e){
+        location.href="/login.html";
+    })
+
+signupBt.addEventListener("click", function(e){
+        location.href="/signup.html";
+    })
+
+})
+
+
+
 init();
 
 // 백엔드 연동 예시(프로젝트 API 설계에 맞게 경로/필드명을 조정):

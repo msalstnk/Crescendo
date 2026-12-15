@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 | BAND PLATFORM</title>
+  <link rel="stylesheet" href="/css/auth.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/static/js/login.js" defer></script>
+</head>
+<body>
+  <main class="auth-layout">
+    <a class="brand" href="/index.html">BAND<span>PLATFORM</span></a>
+    <section class="auth-card">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>로그인</h1>
+      <p class="description">계정에 로그인하고 동아리 활동을 이어가세요.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="username">아이디</label>
+        <input id="username" name="username" type="text" autocomplete="username"
+               placeholder="아이디를 입력하세요" required maxlength="50">
+
+        <div class="label-row">
+          <label for="password">비밀번호</label>
+        </div>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password"
+                 autocomplete="current-password" placeholder="비밀번호를 입력하세요" required>
+          <button class="toggle-password" type="button" data-target="password"
+                  aria-label="비밀번호 표시">보기</button>
+        </div>
+
+        <p id="formMessage" class="form-message" role="alert"></p>
+        <button class="submit-button" type="submit">로그인</button>
+      </form>
+
+      <p class="switch-page">아직 계정이 없으신가요? <a href="/signup.html">회원가입</a></p>
+    </section>
+    <p class="footer-text">음악을 함께 만드는 사람들의 공간</p>
+  </main>
+</body>
+</html>
